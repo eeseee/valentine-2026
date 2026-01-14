@@ -1,7 +1,8 @@
 'use client'
 
+import { useState, useEffect } from "react";
 import Image from "next/image";
-import { motion } from "motion/react";
+import { motion, AnimatePresence } from "motion/react";
 
 // icons
 import { ChevronDown } from "lucide-react";
@@ -10,6 +11,7 @@ import { ChevronDown } from "lucide-react";
 import Word from "@/components/text/word";
 import ImageTrail, { ImageTrailItem } from "@/components/fancy/image/image-trail";
 import MarqueeAlongSvgPath from "@/components/fancy/blocks/marquee-along-svg-path";
+import Floating, { FloatingElement } from "@/components/fancy/image/parallax-floating";
 
 const images = [
   "/2025/IMG_5426.JPEG",
@@ -25,7 +27,55 @@ const images = [
 ]
 const path = "M140 20C73 20 20 74 20 140c0 135 136 170 228 303 88-132 229-173 229-303 0-66-54-120-120-120-48 0-90 28-109 69-19-41-60-69-108-69z"
 
+const flowers = [
+  {
+    src: "/flowers/flower 1.png",
+    alt: "flower 1",
+    width: 150,
+    height: 150,
+  },
+  {
+    src: "/flowers/flower 2.png",
+    alt: "flower 2",
+    width: 250,
+    height: 250,
+  },
+  {
+    src: "/flowers/flower 3.png",
+    alt: "flower 3",
+    width: 650,
+    height: 650,
+  },
+  {
+    src: "/flowers/flower 4.png",
+    alt: "flower 4",
+    width: 150,
+    height: 150,
+  },
+  {
+    src: "/flowers/flower 5.png",
+    alt: "flower 5",
+    width: 150,
+    height: 150,
+  },
+  {
+    src: "/flowers/flower 6.png",
+    alt: "flower 6",
+    width: 250,
+    height: 250,
+  }
+]
+
 export default function Home() {
+  const [flowerIndex, setFlowerIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setFlowerIndex((prev) => (prev + 1) % flowers.length);
+    }, 1000);
+    return () => clearInterval(interval);
+  }, []);
+
   return (
     <main className="overflow-x-hidden">
       {/* Welcome Screen */}
@@ -109,9 +159,49 @@ export default function Home() {
 
       <div className="h-[50vh]"></div>
       
-      <div className="h-screen w-screen">
-        <div>
-          
+      <div className="h-screen w-screen relative">
+        <Floating sensitivity={-1} className="absolute inset-0 overflow-hidden">
+          <FloatingElement depth={1} className="top-[15%] left-[11%]">
+            <Image src="/gingebread.png" alt="gingebread" width={200} height={200}/>
+          </FloatingElement>
+          <FloatingElement depth={2} className="top-[80%] left-[83%]">
+            <Image src="/photo1.png" alt="photo 1" width={200} height={200}/>
+          </FloatingElement>
+          <FloatingElement depth={3} className="top-[60%] left-[20%] rotate-[8deg]">
+            <Image src="/photo2.jpeg" alt="photo 2" width={350} height={350}/>
+          </FloatingElement>
+          <FloatingElement depth={4} className="top-[20%] left-[83%] rotate-[-11deg]">
+            <Image src="/photo strip.jpeg" alt="photo strip" width={500} height={500}/>
+          </FloatingElement>
+        </Floating>
+        <div className="relative z-10 flex flex-col items-center justify-center h-full">
+          <div className="relative">
+            <Image src="/dog.png" alt="dog" width={200} height={200}/>
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={flowerIndex}
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.8 }}
+                transition={{ duration: 0.2 }}
+                className="absolute bottom-0 right-0 translate-x-1/3 translate-y-1/3"
+              >
+                <Image 
+                  src={flowers[flowerIndex].src} 
+                  alt={flowers[flowerIndex].alt} 
+                  width={flowers[flowerIndex].width} 
+                  height={flowers[flowerIndex].height} 
+                />
+              </motion.div>
+            </AnimatePresence>
+          </div>
+          <div className="flex pt-20 items-center">
+            <h1 className="text-4xl font-semibold">will you be my valentine?</h1>
+          </div>
+          <div className="flex w-full max-w-[300px] justify-between text-4xl font-semibold pt-20">
+            <button>yes</button>
+            <button>no</button>
+          </div>
         </div>
       </div>
     </main>
