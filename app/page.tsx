@@ -164,8 +164,17 @@ export default function Home() {
             ))
           }
         </ImageTrail>
-        <div className="flex items-center gap-4 relative z-100">
+        <div className="flex flex-col items-center gap-4 relative z-100">
           <Word paragraph="and on valentines day, opantsu-kun was born!" />
+          <motion.p 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            viewport={{ once: true, margin: "-150px" }}
+            className="text-sm font-semibold"
+          >
+            (move your mouse around)
+          </motion.p>
         </div>
       </div>
 
