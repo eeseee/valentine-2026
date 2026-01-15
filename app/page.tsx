@@ -82,11 +82,31 @@ export default function Home() {
       <div className="h-screen w-screen relative">
         <div className="h-full w-full flex flex-col justify-center items-center">
           <div className="flex flex-col items-center gap-4">
-            <Image src="/cat.png" alt="cat" width={100} height={100} />
-            <h1 className="text-4xl font-semibold">hi pookie!</h1>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.8 }}
+              transition={{ duration: 0.2 }}
+            >
+              <Image src="/cat.png" alt="cat" width={100} height={100} />
+            </motion.div>
+            <motion.h1
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.8 }}
+              transition={{ duration: 0.2 }}
+              className="text-4xl font-semibold"
+            >
+              hi pookie!
+            </motion.h1>
           </div>
         </div>
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center">
+        <motion.div 
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.5, delay: 0.5 }}
+          className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center"
+        >
           <h1 className="text-medium font-semibold">scroll down</h1>
           <motion.div
             animate={{ y: [0, 5, 0] }}
@@ -94,7 +114,7 @@ export default function Home() {
           >
             <ChevronDown className="w-6 h-6"/>
           </motion.div>
-        </div>
+        </motion.div>
       </div>
 
       <div className="h-[50vh]"></div>
@@ -104,15 +124,33 @@ export default function Home() {
         <div className="w-full max-w-[900px] absolute top-20 left-10">
           <Word paragraph="last year for valentines day i made you a cute site to ask you to be my valentines :)"/>
         </div>
-        <div className="absolute bottom-50 left-1/2">
+        <motion.div 
+          className="absolute bottom-50 left-1/2"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          viewport={{ once: true, margin: "-150px" }}
+        >
           <Image src="/2025/image 9.png" alt="last year's website" width={500} height={500} />
-        </div>
-        <div className="absolute top-30 right-30">
+        </motion.div>
+        <motion.div 
+          className="absolute top-30 right-30"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+          viewport={{ once: true, margin: "-150px" }}
+        >
           <Image src="/arrow1.png" alt="arrow 1" width={100} height={100} />
-        </div>
-        <div className="absolute bottom-35 left-130">
+        </motion.div>
+        <motion.div 
+          className="absolute bottom-35 left-130"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.4 }}
+          viewport={{ once: true, margin: "-150px" }}
+        >
           <Image src="/arrow2.png" alt="arrow 2" width={200} height={200} />
-        </div>
+        </motion.div>
       </div>
 
       {/* Opantsu-kun */}
@@ -141,19 +179,25 @@ export default function Home() {
             className="justify-center"
           />
         </div>
-
-        <MarqueeAlongSvgPath path={path} slowdownOnHover={true} repeat={2}>
-          {
-            images.map((item, index) => (
-              <div
-                key={index}
-                className="hover:scale-150 duration-300 ease-in-out"
-              >
-                <Image src={item} alt="image" width={75} height={75} />
-              </div>
-            ))
-          }
-        </MarqueeAlongSvgPath>
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          viewport={{ once: true, margin: "-500px" }}
+        >
+          <MarqueeAlongSvgPath path={path} slowdownOnHover={true} repeat={2}>
+            {
+              images.map((item, index) => (
+                <div
+                  key={index}
+                  className="hover:scale-150 duration-300 ease-in-out"
+                >
+                  <Image src={item} alt="image" width={75} height={75} />
+                </div>
+              ))
+            }
+          </MarqueeAlongSvgPath>
+        </motion.div>
       </div>
 
       <div className="h-[50vh]"></div>
@@ -168,20 +212,54 @@ export default function Home() {
       <div className="h-screen w-screen relative">
         <Floating sensitivity={-1} className="absolute inset-0 overflow-hidden">
           <FloatingElement depth={1} className="top-[15%] left-[11%]">
-            <Image src="/gingebread.png" alt="gingebread" width={200} height={200}/>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.8 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.5 }}
+              viewport={{ once: true, margin: "-150px" }}
+            >
+              <Image src="/gingebread.png" alt="gingebread" width={200} height={200}/>
+            </motion.div>
           </FloatingElement>
           <FloatingElement depth={2} className="top-[80%] left-[83%]">
-            <Image src="/photo1.png" alt="photo 1" width={200} height={200}/>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.8 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+              viewport={{ once: true, margin: "-150px" }}
+            >
+              <Image src="/photo1.png" alt="photo 1" width={200} height={200}/>
+            </motion.div>
           </FloatingElement>
           <FloatingElement depth={3} className="top-[60%] left-[20%] rotate-[8deg]">
-            <Image src="/photo2.jpeg" alt="photo 2" width={350} height={350}/>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.8 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.5, delay: 0.4 }}
+              viewport={{ once: true, margin: "-150px" }}
+            >
+              <Image src="/photo2.jpeg" alt="photo 2" width={350} height={350}/>
+            </motion.div>
           </FloatingElement>
           <FloatingElement depth={4} className="top-[20%] left-[83%] rotate-[-11deg]">
-            <Image src="/photo strip.jpeg" alt="photo strip" width={500} height={500}/>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.8 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.5, delay: 0.6 }}
+              viewport={{ once: true, margin: "-150px" }}
+            >
+              <Image src="/photo strip.jpeg" alt="photo strip" width={500} height={500}/>
+            </motion.div>
           </FloatingElement>
         </Floating>
         <div className="relative z-10 flex flex-col items-center justify-center h-full">
-          <div className="relative">
+          <motion.div 
+            className="relative"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 1.0 }}
+            viewport={{ once: true, margin: "-150px" }}
+          >
             <Image src="/dog.png" alt="dog" width={200} height={200}/>
             <AnimatePresence mode="wait">
               <motion.div
@@ -200,11 +278,23 @@ export default function Home() {
                 />
               </motion.div>
             </AnimatePresence>
-          </div>
-          <div className="flex pt-20 items-center">
+          </motion.div>
+          <motion.div 
+            className="flex pt-20 items-center"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 1.2 }}
+            viewport={{ once: true, margin: "-150px" }}
+          >
             <h1 className="text-4xl font-semibold">will you be my valentine?</h1>
-          </div>
-          <div className="flex w-full max-w-[300px] justify-between text-4xl font-semibold pt-20">
+          </motion.div>
+          <motion.div 
+            className="flex w-full max-w-[300px] justify-between text-4xl font-semibold pt-20"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 2 }}
+            viewport={{ once: true, margin: "-150px" }}
+          >
             <button 
               className="relative group"
               title="click this one:)" 
@@ -237,7 +327,7 @@ export default function Home() {
                 className="absolute w-[120px] max-w-none h-auto top-[55%] left-[55%] -translate-x-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none"
               />
             </button>
-          </div>
+          </motion.div>
         </div>
       </div>
     </main>
