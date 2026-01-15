@@ -247,7 +247,7 @@ export default function Home() {
               transition={{ duration: 0.5, delay: 0.4 }}
               viewport={{ once: true, margin: "-150px" }}
             >
-              <Image src="/photo2.jpeg" alt="photo 2" width={350} height={350}/>
+              <Image src="/photo2.JPEG" alt="photo 2" width={350} height={350}/>
             </motion.div>
           </FloatingElement>
           <FloatingElement depth={4} className="top-[20%] left-[83%] rotate-[-11deg]">
@@ -257,7 +257,7 @@ export default function Home() {
               transition={{ duration: 0.5, delay: 0.6 }}
               viewport={{ once: true, margin: "-150px" }}
             >
-              <Image src="/photo strip.jpeg" alt="photo strip" width={500} height={500}/>
+              <Image src="/photo strip.JPEG" alt="photo strip" width={500} height={500}/>
             </motion.div>
           </FloatingElement>
         </Floating>
