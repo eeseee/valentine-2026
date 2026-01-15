@@ -107,6 +107,12 @@ export default function Home() {
         <div className="absolute bottom-50 left-1/2">
           <Image src="/2025/image 9.png" alt="last year's website" width={500} height={500} />
         </div>
+        <div className="absolute top-30 right-30">
+          <Image src="/arrow1.png" alt="arrow 1" width={100} height={100} />
+        </div>
+        <div className="absolute bottom-35 left-130">
+          <Image src="/arrow2.png" alt="arrow 2" width={200} height={200} />
+        </div>
       </div>
 
       {/* Opantsu-kun */}
@@ -199,8 +205,38 @@ export default function Home() {
             <h1 className="text-4xl font-semibold">will you be my valentine?</h1>
           </div>
           <div className="flex w-full max-w-[300px] justify-between text-4xl font-semibold pt-20">
-            <button>yes</button>
-            <button>no</button>
+            <button 
+              className="relative group"
+              title="click this one:)" 
+              onClick={() => {
+                window.location.href = "https://www.youtube.com/shorts/Qu7KFMn54Bk";
+              }}
+            >
+              yes
+              <Image 
+                src="/hover.png" 
+                alt="hover" 
+                width={160}
+                height={160}
+                className="absolute w-[160px] max-w-none h-auto top-[55%] left-[55%] -translate-x-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none"
+              />
+            </button>
+            <button 
+              className="relative group"
+              title="don't click this one >:("
+              onClick={() => {
+                window.alert("wrong answer >:( try again!");
+              }}
+            >
+              no
+              <Image
+                src="/hover2.png" 
+                alt="hover 2" 
+                width={160}
+                height={160}
+                className="absolute w-[120px] max-w-none h-auto top-[55%] left-[55%] -translate-x-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none"
+              />
+            </button>
           </div>
         </div>
       </div>
